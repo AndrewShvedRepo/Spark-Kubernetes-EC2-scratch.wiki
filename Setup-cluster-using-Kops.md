@@ -15,9 +15,11 @@ curl -LO https://github.com/kubernetes/kops/releases/download/$(curl -s https://
 chmod +x kops-linux-amd64
 sudo mv kops-linux-amd64 /usr/local/bin/kops
 ```
-3. Install aws-cli and its requirements
+3. Install [AWSCLI](https://aws.amazon.com/cli/) and its prerequisites
 ```sh
 sudo apt update
 sudo apt install python3-pip
 sudo pip3 install awscli
+aws
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
 ```
