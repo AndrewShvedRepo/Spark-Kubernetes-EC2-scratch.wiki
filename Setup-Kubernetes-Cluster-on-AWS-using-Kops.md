@@ -9,11 +9,18 @@ ssh -i "kubernates.pem" ubuntu@address.us-east-2.compute.amazonaws.com
 ```
 or use Putty from Windows.
 
-2. Download Kops
+2. Download Kops and Install [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/)
 ```sh
 curl -LO https://github.com/kubernetes/kops/releases/download/$(curl -s https://api.github.com/repos/kubernetes/kops/releases/latest | grep tag_name | cut -d '"' -f 4)/kops-linux-amd64
 chmod +x kops-linux-amd64
 sudo mv kops-linux-amd64 /usr/local/bin/kops
+
+
+sudo apt-get update && sudo apt-get install -y apt-transport-https
+curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
+echo "deb https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee -a /etc/apt/sources.list.d/kubernetes.list
+sudo apt-get update
+sudo apt-get install -y kubectl
 ```
 3. Install [AWSCLI](https://aws.amazon.com/cli/) and its prerequisites
 ```sh
