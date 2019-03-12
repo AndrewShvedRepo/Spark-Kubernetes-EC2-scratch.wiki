@@ -4,7 +4,7 @@ Kops Runs only on:
 * Linux
 
 1. Spin up EC2 with Ubuntu image and make sure you can connect to it via ssh
-```sh
+```bash
 ssh -i "kubernates.pem" ubuntu@address.us-east-2.compute.amazonaws.com
 ```
 or use Putty from Windows.
