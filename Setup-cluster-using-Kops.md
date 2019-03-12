@@ -52,7 +52,9 @@ aws iam create-access-key --user-name kops
         "CreateDate": "2019-03-12T00:45:51Z"
     }
 }
-'''sh
+```
+
+```sh
 aws configure
 AWS Access Key ID [xxxxxxxxCSHA]: xxxxxxxx72LQ
 AWS Secret Access Key [xxxxxxxxUI1u]: xxxxxxxxmE9E
