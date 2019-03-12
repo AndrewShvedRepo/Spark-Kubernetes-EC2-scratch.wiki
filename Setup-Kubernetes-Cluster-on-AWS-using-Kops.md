@@ -62,7 +62,7 @@ Default region name [us-east-2]:
 Default output format [None]: 
 
 ```
-6. Create private hosted zone and S3 bucket for your cluster.  Note region and VPCId to which your will be deploying your Kubernetes cluster. Change bucket name to reflect your preferences.
+6. [Create private hosted zone](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html) and S3 bucket for your cluster.  Note region and VPCId to which your will be deploying your Kubernetes cluster. Change bucket name to reflect your preferences.
 ```sh
 aws route53 create-hosted-zone --name sparktest.local --vpc VPCRegion=us-east-2,VPCId=vpc-f42d0b33b --caller-reference sparktest.local
 aws s3 mb s3://sparktest-local-state-store  --region us-east-2
