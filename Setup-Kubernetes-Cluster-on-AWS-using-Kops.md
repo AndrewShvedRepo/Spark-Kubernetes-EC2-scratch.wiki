@@ -68,8 +68,11 @@ aws route53 create-hosted-zone --name sparktest.local --vpc VPCRegion=us-east-2,
 aws s3 mb s3://sparktest-local-state-store  --region us-east-2
 ```
 7. Set env variables and create the cluster
+
+```sh
 export NAME=test.sparktest.local
 export KOPS_STATE_STORE=s3://sparktest-local-state-store
+
 kops create cluster \
     --node-count 3 \
     --zones us-east-2a,us-east-2b,us-east-2c \
@@ -77,13 +80,6 @@ kops create cluster \
     --topology private \
     --networking calico \
     --dns private $NAME
-
-kops update cluster \
-    --zones us-east-2a,us-east-2b,us-east-2c \
-    --master-zones us-east-2a,us-east-2b,us-east-2c  \
-    --topology private \
-    --networking calico \
-    --dns private ${NAME}
 
 kops update cluster ${NAME} --yes
 ```
