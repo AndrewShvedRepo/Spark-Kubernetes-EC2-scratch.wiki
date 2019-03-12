@@ -41,7 +41,7 @@ aws iam create-user --user-name kops
 aws iam add-user-to-group --user-name kops --group-name kops
 aws iam create-access-key --user-name kops
 ```
-5.  Configure your machine to use kops user by default
+5.  Configure your AWS CLI to use kops user by default
 ```json
 {
     "AccessKey": {
@@ -62,4 +62,9 @@ Default region name [us-east-2]:
 Default output format [None]: 
 
 ```
-
+6. Create private hosted zone and S3 bucket for your cluster.  Note region and VPCId to which your will be deploying your Kubernetes cluster. Change bucket name to reflect your preferences.
+```sh
+aws route53 create-hosted-zone --name sparktest.local --vpc VPCRegion=us-east-2,VPCId=vpc-f42d0b33b --caller-reference sparktest.local
+aws s3 mb s3://sparktest-local-state-store  --region us-east-2
+```
+7. 
